@@ -16,7 +16,24 @@ body {
     overflow: hidden; /* Clear floats */
     padding: 20px 0;
 }
+/* Custom properties for consistency */
+:root {
+    --main-transition-duration: 0.8s;
+}
 
+/* 1. Initial State: Hidden and slightly pushed down */
+.initial-hidden {
+    opacity: 0;
+    transform: translateY(20px); /* Move down 20px */
+    transition: opacity var(--main-transition-duration) ease-out, 
+                transform var(--main-transition-duration) ease-out;
+}
+
+/* 2. Final State: Visible and in original position */
+.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
 /* Header Styles */
 header {
     background: #2c3e50; /* Dark blue/grey */
@@ -393,4 +410,5 @@ body.dark-mode footer {
     header .header-content {
         margin-right: 0; /* Remove right margin when button is static */
     }
+
 }
